@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { exec, spaces, theme, checking, props, run, shared, setShared } from "herdr";
+import { exec, spaces, theme, checking, props, run, shared, setShared, window } from "herdr";
 import { PROBE, parse, coresBetween } from "./probe.js";
 
 const EVERY = 5000;
@@ -26,6 +26,9 @@ export default class PodStats extends View {
   }
 
   tick(cx) {
+    // Nobody is looking (minimized, hidden, covered, another Space): no probes.
+    // Apps before 0.1.18 don't report visibility, so undefined counts as visible.
+    if (window()?.visible === false) return;
     const on = activeMachine();
     const key = keyOf(on);
     const now = Date.now();

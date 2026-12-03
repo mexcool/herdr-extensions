@@ -17,6 +17,7 @@ Herdr's own `main` layout, unchanged except for the 8px gap under its panes, whi
 ## How it behaves
 
 - As `main` does, plus the three mods: see their recipes. Only `ai-usage` reacts to the pointer: hovering it opens its panel.
+- Neither stats mod probes while the window isn't visible.
 - `main`'s options in Settings › Look (pane gaps, sidebar button, space marks, helpers) carry over, saved under `layouts.main-stats` in `settings.json`.
 
 ## Built from

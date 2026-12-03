@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { HoverCard, h_flex, v_flex } from "gpui-base";
-import { exec, theme, checking, props, run, shared, setShared } from "herdr";
+import { exec, theme, checking, props, run, shared, setShared, window } from "herdr";
 import { PROBE, parse, merge, record, recentRate, level, elapsed, deficit, pace, countdown, nextMonth, money, until, clock, date, ago } from "./probe.js";
 
 // The tick bars and the hover panel follow nozikov/herdr-usage-limits (MIT); the
@@ -63,6 +63,9 @@ export default class AiUsage extends View {
       this.minute = minute;
       cx.notify();
     }
+    // Nobody is looking (minimized, hidden, covered, another Space): no probes.
+    // Apps before 0.1.18 don't report visibility, so undefined counts as visible.
+    if (window()?.visible === false) return;
     const s = state();
     if (now < (s.due ?? 0) || now < (s.probing ?? 0)) return;
     setShared(KEY, { ...s, probing: now + CLAIM });

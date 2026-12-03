@@ -9,7 +9,7 @@ Mods and layouts for the [Herdr app](https://herdr.dev), the desktop client of h
 | [`tab-names`](tab-names) | mod | Nothing: renames a tab to the `tab.name` label of a terminal in it, so an agent on any machine can name its tab (`hc label "$HC_TERMINAL_ID" tab.name=...`), and its pane with `pane.name`; a tab nobody named takes its first agent's title, a Claude session's name |
 | [`main-stats`](main-stats) | layout | Herdr's `main` with a row under the panes for `pod-stats` and `ai-usage`, and `tab-names` |
 
-`pod-stats` follows the active space: switching to a space on another machine shows that machine's last numbers at once, then refreshes them. `ai-usage` shows the same reading in every space, since the accounts are the same wherever agents run. Both keep their readings in Herdr's shared state, so a reload, a layout switch or a second window shows them at once without probing again.
+`pod-stats` follows the active space: switching to a space on another machine shows that machine's last numbers at once, then refreshes them. `ai-usage` shows the same reading in every space, since the accounts are the same wherever agents run. Both keep their readings in Herdr's shared state, so a reload, a layout switch or a second window shows them at once without probing again. Neither probes while the window is hidden.
 
 **What they run.** Herdr asks you to know this before you add a mod:
 - `pod-stats` runs a small `sh` script on the active space's machine through its herdr-core. The script reads `/sys/fs/cgroup` and runs `df "$HOME"`. It makes no network calls.
