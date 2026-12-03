@@ -33,7 +33,7 @@ Without a label it still names a tab nobody named: after the title of its first 
 
 - `mods/tab-names/mod.json`: `place: none`, title "Tab names".
 - `mods/tab-names/main.js`: `terminals()`, `panes()`, `spaces()` (whether a tab is named), `machines()`, `run("tab.rename")`, `run("pane.rename")` and `shared`/`setShared` from `herdr`; `cx.timer.every(1000)` from `init`, skipped while `checking()`; `render()` returns an empty `div()`.
-- In a layout, a 0px block anywhere that stays in it, such as a status row:
+- In a layout, a 0px block anywhere that stays in it, such as a stats row:
   ```json
   { "id": "tab-names", "type": "block", "size": { "px": 0 }, "content": { "mod": "tab-names" } }
   ```

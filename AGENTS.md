@@ -25,7 +25,7 @@ A layout uses the mods of the sibling folders and doesn't copy them; its recipe 
 - Keep readings and schedules in Herdr's shared state (`shared`/`setShared`, keyed by the mod's name), not on the instance. Every copy in every window then shows the same reading, a reload or layout switch doesn't start blank or probe again, and a claim (`probing: <until>`) set before a probe keeps it to one at a time.
 - No timers or `exec` while `checking()` is true (`herdr-app check`).
 - Theme tokens only (`chrome`, `border`, `dim`, `foreground`, `ansi3` amber, `ansi1` red), so they suit any theme.
-- Status-bar mods are `place: none` blocks for a 28px row: `chrome` background, 1px `border` on top, 14px side padding, 11.8px text, label `dim`.
+- Stats-row mods are `place: none` blocks for the 32px row under the panes in `main-stats`: `chrome` background, no border line (the panes' rounded edge already sets the row apart), 14px side padding, 11.8px text, label `dim`.
 - Never put a secret on a command line: pass it on stdin (`curl -H @-`).
 
 ## Checking a change

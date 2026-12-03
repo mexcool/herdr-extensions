@@ -204,7 +204,7 @@ export default class AiUsage extends View {
     const t = theme();
     const now = Date.now();
     const root = h_flex().size_full().items_center().justify_end().overflow_hidden()
-      .bg(t.chrome).border_t(1).border_color(t.border).text_size(11.8).text_color(t.dim);
+      .bg(t.chrome).text_size(11.8).text_color(t.dim);
     // Measured at its own width, even when the block is narrower.
     const content = h_flex().id("ai-usage-content").flex_none().items_center()
       .on_size_change((size) => this.fit(size.width));
