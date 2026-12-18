@@ -12,7 +12,7 @@ Mods and layouts for the [Herdr app](https://herdr.dev), the desktop client of h
 `pod-stats` follows the active space: switching to a space on another machine shows that machine's last numbers at once, then refreshes them. `ai-usage` shows the same reading in every space, since the accounts are the same wherever agents run. Both keep their readings in Herdr's shared state, so a reload, a layout switch or a second window shows them at once without probing again. Neither probes while the window is hidden.
 
 **What they run.** Herdr asks you to know this before you add a mod:
-- `pod-stats` runs a small `sh` script on the active space's machine through its herdr-core. The script reads `/sys/fs/cgroup` and runs `df "$HOME"`. It makes no network calls.
+- `pod-stats` runs a small `sh` script on the active space's machine through its herdr-core. The script reads `/sys/fs/cgroup` (and `/proc/meminfo` on a VM) and runs `df "$HOME"`. It makes no network calls.
 - `ai-usage` reads Claude Code's and Codex's OAuth tokens (their credentials files, or Claude's macOS Keychain item) and calls `api.anthropic.com/api/oauth/usage` and `chatgpt.com/backend-api/wham/usage` and `wham/rate-limit-reset-credits` with `curl`, on this computer, or on the machine its `machine` prop names. Only when a token is missing or refused does it run `claude` (one `get_usage` request in safe mode, no prompt) or `codex app-server` instead. It never refreshes a token or writes a credential file.
 - `tab-names` runs nothing. It renames tabs with Herdr's `tab.rename` when a terminal asks through its `tab.name` label.
 
