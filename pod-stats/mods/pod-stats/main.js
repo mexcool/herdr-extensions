@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { exec, spaces, theme, checking, props, run, shared, setShared, window } from "herdr";
+import { exec, spaces, theme, checking, props, run, settings, shared, setShared, window } from "herdr";
 import { PROBE, parse, coresBetween } from "./probe.js";
 
 const EVERY = 5000;
@@ -57,10 +57,11 @@ export default class PodStats extends View {
 
   // With a `fit` prop naming this block's id in the layout, the block takes the
   // width of what it shows: 0 when it shows nothing. A resize is window state, not
-  // a change to the layout file.
+  // a change to the layout file. `on_size_change` gives window px, and layout px are
+  // at zoom 1.
   fit(width) {
     const id = props()?.fit;
-    const px = Math.ceil(width);
+    const px = Math.ceil(width / settings().zoom);
     if (!id || px === this.fitted) return;
     this.fitted = px;
     run("layout.resize", { id, px });

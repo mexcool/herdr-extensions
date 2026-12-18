@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { HoverCard, h_flex, v_flex } from "gpui-base";
-import { exec, theme, checking, props, run, shared, setShared, window } from "herdr";
+import { exec, theme, checking, props, run, settings, shared, setShared, window } from "herdr";
 import { PROBE, parse, merge, record, recentRate, level, elapsed, deficit, pace, countdown, nextMonth, money, until, clock, date, ago } from "./probe.js";
 
 // The tick bars and the hover panel follow nozikov/herdr-usage-limits (MIT); the
@@ -194,10 +194,11 @@ export default class AiUsage extends View {
 
   // With a `fit` prop naming this block's id in the layout, the block takes the
   // width of what it shows: 0 when it shows nothing. A resize is window state, not
-  // a change to the layout file.
+  // a change to the layout file. `on_size_change` gives window px, and layout px are
+  // at zoom 1.
   fit(width) {
     const id = props()?.fit;
-    const px = Math.ceil(width);
+    const px = Math.ceil(width / settings().zoom);
     if (!id || px === this.fitted) return;
     this.fitted = px;
     run("layout.resize", { id, px });

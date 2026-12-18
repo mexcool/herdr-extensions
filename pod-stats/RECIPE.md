@@ -24,8 +24,8 @@ A status-bar block with the CPU, memory and disk of the active space's machine, 
 
 - `mods/pod-stats/mod.json`: `place: none`, title "Pod stats". It draws only where a layout puts it.
 - `mods/pod-stats/probe.js`: `PROBE`, a `set -e` sh script run in `/sys/fs/cgroup` that prints raw values: `usage_usec` from `cpu.stat`, `cpu.max`, `nproc`, `memory.current`, `memory.max`, `active_file` and `inactive_file` from `memory.stat`, and `df -Pk "$HOME"`. `parse` turns them into numbers (all arithmetic is in JS, so no awk float formatting); `coresBetween` divides the `usage_usec` delta by the wall time.
-- `mods/pod-stats/main.js`: a `View` with `init`, `tick`, `fit` and `render`. It uses `exec("sh", ["-c", PROBE], { on, timeout: 5000 })` on the active space's machine (`spaces().find(s => s.active)?.machine`), `theme()` tokens `chrome`, `border`, `dim`, `foreground`, `ansi3`, `ansi1`, `cx.timer.every`, `cx.spawn`, `cx.notify`, `checking()` (no timers while `herdr-app check` runs), `window()` (no probes while it isn't `visible`), `shared` and `setShared`, `props()` and `run()`.
-  The block sizes itself to that content when the layout passes its block id as the `fit` prop: the content row reports its own width with `on_size_change`, and the mod sends `run("layout.resize", { id, px })` when it changes, 0px when there's nothing to show.
+- `mods/pod-stats/main.js`: a `View` with `init`, `tick`, `fit` and `render`. It uses `exec("sh", ["-c", PROBE], { on, timeout: 5000 })` on the active space's machine (`spaces().find(s => s.active)?.machine`), `theme()` tokens `chrome`, `border`, `dim`, `foreground`, `ansi3`, `ansi1`, `cx.timer.every`, `cx.spawn`, `cx.notify`, `checking()` (no timers while `herdr-app check` runs), `window()` (no probes while it isn't `visible`), `shared` and `setShared`, `props()`, `settings()` and `run()`.
+  The block sizes itself to that content when the layout passes its block id as the `fit` prop: the content row reports its own width with `on_size_change`, in window px, which the mod divides by `settings().zoom` to get layout px (written at zoom 1) and sends with `run("layout.resize", { id, px })` when it changes, 0px when there's nothing to show.
 - In a layout, a block in a stats row:
   ```json
   { "id": "pod-stats", "type": "block", "size": { "px": 270 }, "content": { "mod": "pod-stats", "props": { "fit": "pod-stats", "divider": true } } }
@@ -40,7 +40,7 @@ A status-bar block with the CPU, memory and disk of the active space's machine, 
 - Disk is the filesystem holding `$HOME`, where checkouts and their dependencies land. In a pod that is often its own volume. Other mounts aren't shown.
 - `exec` with `on` runs through that machine's herdr-core, with the core's environment. `$HOME` is the core's home.
 - It is drawn for a row 28 to 32px high.
-- `fit` must name the block's own id. Its resizes are window state, not edits to the layout file, and they override a manual resize of that block. Without `fit`, the block keeps its `px`, and values wider than it are clipped at its left edge.
+- `fit` must name the block's own id. Its resizes are window state, not edits to the layout file, and they override a manual resize of that block. Without `fit`, the block keeps its `px`, and values wider than it are clipped at its left edge. Below zoom 1, a width not divided by the zoom makes the block too narrow, and it clips the content's left end.
 
 ## Done when
 
