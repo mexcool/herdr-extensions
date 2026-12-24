@@ -30,15 +30,7 @@ A layout uses the mods of the sibling folders and doesn't copy them; its recipe 
 
 ## Checking a change
 
-1. Run the probe through herdr-core, which is how the app runs it, and read it with the mod's own parser:
-   ```sh
-   node --input-type=module -e '
-     import { PROBE, parse } from "./pod-stats/mods/pod-stats/probe.js";
-     import { execFileSync } from "node:child_process";
-     console.log(parse(execFileSync("hc", ["exec", "--", "sh", "-c", PROBE], { encoding: "utf8" })));'
-   ```
-2. `herdr-app check <ext>/mods/<mod>` for each mod. It loads the mod and renders it in a hidden window. With `checking()` the bar renders empty; to cover the render path, check a scratch copy whose `init` seeds a reading while checking. Without a window (a Linux server), the Linux release tarball's `herdr-app` runs `check` with `HERDR_APP_HOME` set to a scratch folder holding a copy of the mod.
-3. Look at it in the app, with the mod linked into `~/.config/herdr-app/mods`. After a `git pull`, or an edit in the checkout, switch layouts away and back (`ctrl-shift-l`), or restart the app, to load the new code: Herdr doesn't see changes through the links. It only hot-reloads files saved inside `~/.config/herdr-app/mods`. `herdr-app shot` takes the screenshot for `preview.png`.
+Before committing, run the [verify skill](.claude/skills/verify/SKILL.md). Codex reads the same skill through `.agents/skills/verify`.
 
 Keep `RECIPE.md` in step with the code: it is the brief a fresh build is made from. Write it in the order the app's guide gives (what you see, how it behaves, built from, watch out, done when), with exact sizes, tokens and calls.
 
